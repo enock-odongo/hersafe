@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerSafe Girl Child Initiative - Moi University</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for Consistent Design */
+        :root {
+            --primary: #4a1e8a;
+            --primary-light: #6b34b8;
+            --secondary: #1a73e8;
+            --secondary-light: #42a5f5;
+            --accent: #e91e63;
+            --accent-light: #f48fb1;
+            --neutral-light: #f8f9fa;
+            --neutral-dark: #333;
+            --neutral-gray: #757575;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --shadow-dark: rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px var(--shadow);
+            --box-shadow-hover: 0 8px 24px var(--shadow-dark);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--neutral-dark);
+            background-color: var(--neutral-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            display: inline-block;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background: linear-gradient(135deg, var(--accent-light), var(--accent));
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px var(--shadow);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: var(--neutral-gray);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--neutral-dark);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover:after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 140px;
+            background: linear-gradient(135deg, rgba(74, 30, 138, 0.1) 0%, rgba(26, 115, 232, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .hero-text {
+            flex: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--neutral-gray);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-visual .floating-shapes {
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+            opacity: 0.2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 150px;
+            height: 150px;
+            top: 0;
+            left: 0;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 100px;
+            height: 100px;
+            top: 50px;
+            right: 0;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            animation-delay: 1s;
+        }
+
+        .shape-3 {
+            width: 80px;
+            height: 80px;
+            bottom: 0;
+            left: 100px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            animation-delay: 2s;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .vision-mission {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .vision, .mission {
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            background: var(--neutral-light);
+        }
+
+        /* GBV Education */
+        .gbv-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gbv-type {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gbv-type-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        /* Programs Section */
+        .programs {
+            background-color: var(--neutral-light);
+        }
+
+        .program-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Report Section */
+        .report-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .emergency-contact {
+            background: linear-gradient(135deg, var(--danger), #ff6b6b);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* Resources Section */
+        .resources {
+            background-color: var(--white);
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background-color: var(--neutral-light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 200px;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Blog Section */
+        .blog {
+            background-color: var(--white);
+        }
+
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 30, 138, 0.1);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo h3 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links h4,
+        .footer-contact h4,
+        .footer-newsletter h4 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-links h4:after,
+        .footer-contact h4:after,
+        .footer-newsletter h4:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-light);
+            border-radius: 2px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent-light);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-newsletter p {
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .newsletter-form input {
+            padding: 12px;
+            border-radius: var(--border-radius);
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-btns {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 3rem;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px var(--shadow);
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-menu li {
+                margin: 1.5rem 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                margin-bottom: 1rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 0C8.96 0 0 8.96 0 20C0 31.04 8.96 40 20 40C31.04 40 40 31.04 40 20C40 8.96 31.04 0 20 0ZM20 36C11.16 36 4 28.84 4 20C4 11.16 11.16 4 20 4C28.84 4 36 11.16 36 20C36 28.84 28.84 36 20 36Z" fill="#4A1E8A"/>
+                        <path d="M20 8C13.36 8 8 13.36 8 20C8 26.64 13.36 32 20 32C26.64 32 32 26.64 32 20C32 13.36 26.64 8 20 8ZM18 28H14V12H18V28ZM26 28H22V12H26V28Z" fill="#4A1E8A"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>HerSafe Initiative</h1>
+                    <span>Moi University - Protecting Girl Child Students</span>
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gbv">Understanding GBV</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#report">Report & Help</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#blog">News</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home/Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Protecting & Empowering Girl Child Students</h1>
+                    <p>A Moi University initiative dedicated to protecting girl child students from all forms of Gender-Based Violence through education, awareness, and support systems.</p>
+                    <div class="hero-btns">
+                        <a href="#report" class="btn btn-accent">Get Help Now</a>
+                        <a href="#about" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-shapes">
+                        <div class="shape shape-1"></div>
+                        <div class="shape shape-2"></div>
+                        <div class="shape shape-3"></div>
+                        <div class="main-icon">
+                            <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M100 0C44.7715 0 0 44.7715 0 100C0 155.229 44.7715 200 100 200C155.229 200 200 155.229 200 100C200 44.7715 155.229 0 100 0Z" fill="url(#paint0_linear)"/>
+                                <path d="M140 70H130V60C130 51.7157 123.284 45 115 45H85C76.7157 45 70 51.7157 70 60V70H60C51.7157 70 45 76.7157 45 85V155C45 163.284 51.7157 170 60 170H140C148.284 170 155 163.284 155 155V85C155 76.7157 148.284 70 140 70ZM85 60H115V70H85V60ZM140 155H60V85H140V155Z" fill="white"/>
+                                <path d="M100 125C113.807 125 125 113.807 125 100C125 86.1929 113.807 75 100 75C86.1929 75 75 86.1929 75 100C75 113.807 86.1929 125 100 125Z" fill="white"/>
+                                <defs>
+                                    <linearGradient id="paint0_linear" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#4A1E8A"/>
+                                        <stop offset="1" stop-color="#1A73E8"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About the Initiative</h2>
+                <p>HerSafe is a Moi University-led initiative focused on creating a safe and empowering environment for girl child students.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="card">
+                    <h3>Our Background</h3>
+                    <p>Established in 2022, the HerSafe Girl Child Initiative emerged from growing concerns about Gender-Based Violence affecting female students at Moi University and surrounding communities. The initiative aligns with the university's commitment to creating an inclusive, safe, and supportive learning environment for all students.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Our Values</h3>
+                    <ul>
+                        <li><strong>Safety:</strong> Creating secure environments for all girl child students</li>
+                        <li><strong>Empowerment:</strong> Equipping students with knowledge and resources</li>
+                        <li><strong>Dignity:</strong> Respecting and upholding the worth of every individual</li>
+                        <li><strong>Awareness:</strong> Educating about GBV prevention and response</li>
+                        <li><strong>Action:</strong> Taking concrete steps to address GBV</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="vision-mission">
+                <div class="vision">
+                    <h3><i class="fas fa-eye"></i> Our Vision</h3>
+                    <p>A university community free from all forms of Gender-Based Violence, where every girl child student can learn, grow, and thrive without fear.</p>
+                </div>
+                
+                <div class="mission">
+                    <h3><i class="fas fa-bullseye"></i> Our Mission</h3>
+                    <p>To protect, educate, and empower girl child students at Moi University and beyond by preventing Gender-Based Violence through awareness, support systems, and institutional partnerships.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Understanding GBV Section -->
+    <section id="gbv" class="gbv">
+        <div class="container">
+            <div class="section-header">
+                <h2>Understanding Gender-Based Violence</h2>
+                <p>Gender-Based Violence manifests in various forms, all of which are unacceptable and preventable.</p>
+            </div>
+            
+            <div class="gbv-types">
+                <div class="gbv-type card">
+                    <div class="gbv-type-icon" style="background: linear-gradient(135deg, #f44336, #ef9a9a);">
+                        <i class="fas fa-user-injured"></i>
+                    </div>
+                    <h3>Physical Violence</h3>
+                    <p>Any act that causes physical harm, including hitting, slapping, punching, kicking, or any form of physical assault.</p>
+                </div>
+                
+                <div class="gbv-type card">
+                    <div class="gbv-type-icon" style="background: linear-gradient(135deg, #9c27b0, #ce93d8);">
+                        <i class="fas fa-heart-broken"></i>
+                    </div>
+                    <h3>Emotional & Psychological</h3>
+                    <p>Verbal abuse, threats, intimidation, isolation, humiliation, or any behavior that harms mental well-being.</p>
+                </div>
+                
+                <div class="gbv-type card">
+                    <div class="gbv-type-icon" style="background: linear-gradient(135deg, #2196f3, #90caf9);">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Sexual Violence</h3>
+                    <p>Any non-consensual sexual act, including rape, sexual assault, harassment, coercion, or exploitation.</p>
+                </div>
+                
+                <div class="gbv-type card">
+                    <div class="gbv-type-icon" style="background: linear-gradient(135deg, #4caf50, #a5d6a7);">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Economic Abuse</h3>
+                    <p>Controlling or restricting access to financial resources, employment, or education opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="programs">
+        <div class="container">
+            <div class="section-header">
+                <h2>Programs & Activities</h2>
+                <p>We offer a range of programs designed to prevent GBV and support survivors.</p>
+            </div>
+            
+            <div class="program-cards">
+                <div class="card">
+                    <h3><i class="fas fa-chalkboard-teacher"></i> Awareness Workshops</h3>
+                    <p>Regular workshops on GBV prevention, consent, healthy relationships, and bystander intervention for students and staff.</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-hands-helping"></i> Mentorship Program</h3>
+                    <p>Pairing female students with experienced mentors for guidance, support, and career development.</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-bullhorn"></i> Campus Campaigns</h3>
+                    <p>Regular campaigns and events to raise awareness and promote a culture of respect and safety on campus.</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-user-shield"></i> Self-Defense Training</h3>
+                    <p>Practical self-defense workshops designed to build confidence and physical safety skills.</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-headset"></i> Counseling Services</h3>
+                    <p>Confidential counseling and psychological support for survivors of GBV and those at risk.</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-hands"></i> Community Outreach</h3>
+                    <p>Extending our programs to surrounding communities to create a broader impact beyond campus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report & Get Help Section -->
+    <section id="report" class="report">
+        <div class="container">
+            <div class="section-header">
+                <h2>Report & Get Help</h2>
+                <p>If you're experiencing or have witnessed GBV, you're not alone. We're here to help.</p>
+            </div>
+            
+            <div class="report-options">
+                <div class="card">
+                    <h3><i class="fas fa-phone-alt"></i> Immediate Help</h3>
+                    <p><strong>Moi University Security:</strong> 0712 345 678</p>
+                    <p><strong>GBV Hotline:</strong> 1195 (Toll-free)</p>
+                    <p><strong>Campus Counseling:</strong> 0733 987 654</p>
+                    <a href="tel:0712345678" class="btn btn-primary">Call Now</a>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-envelope"></i> Confidential Reporting</h3>
+                    <p>Report incidents anonymously or confidentially through our secure online system. All reports are handled with discretion and care.</p>
+                    <a href="#contact" class="btn btn-secondary">Report Online</a>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-user-md"></i> Medical & Counseling</h3>
+                    <p>Access medical care, forensic examination, and counseling services through our partner facilities both on and off campus.</p>
+                    <a href="#resources" class="btn btn-accent">Find Support</a>
+                </div>
+            </div>
+            
+            <div class="emergency-contact">
+                <h3><i class="fas fa-exclamation-circle"></i> In Emergency Situations</h3>
+                <p>If you or someone else is in immediate danger, call the police at <strong>999</strong> or campus security at <strong>0712 345 678</strong> immediately.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources">
+        <div class="container">
+            <div class="section-header">
+                <h2>Resources</h2>
+                <p>Educational materials, guides, and support information for students and staff.</p>
+            </div>
+            
+            <div class="resource-grid">
+                <div class="card">
+                    <h3><i class="fas fa-file-pdf"></i> Downloadable Guides</h3>
+                    <ul>
+                        <li><a href="#">GBV Prevention Handbook</a></li>
+                        <li><a href="#">Campus Safety Guide</a></li>
+                        <li><a href="#">Consent Education Manual</a></li>
+                        <li><a href="#">Support Services Directory</a></li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-video"></i> Educational Videos</h3>
+                    <ul>
+                        <li><a href="#">Understanding Consent</a></li>
+                        <li><a href="#">Bystander Intervention Training</a></li>
+                        <li><a href="#">Mental Health & GBV</a></li>
+                        <li><a href="#">Survivor Stories & Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-external-link-alt"></i> External Support Links</h3>
+                    <ul>
+                        <li><a href="#">National GBV Hotline</a></li>
+                        <li><a href="#">Ministry of Gender Affairs</a></li>
+                        <li><a href="#">UN Women Kenya</a></li>
+                        <li><a href="#">Legal Aid Services</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Gallery & Media</h2>
+                <p>Visual documentation of our events, campaigns, and activities.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1584467735871-8db9ac8c05bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Awareness Workshop">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Mentorship Program">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Campus Campaign">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551836026-d5c2c5af78e4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Self-Defense Training">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog/News Section -->
+    <section id="blog" class="blog">
+        <div class="container">
+            <div class="section-header">
+                <h2>News & Updates</h2>
+                <p>Latest articles, announcements, and success stories from the HerSafe Initiative.</p>
+            </div>
+            
+            <div class="blog-posts">
+                <div class="card">
+                    <h3>New GBV Prevention Curriculum Launched</h3>
+                    <p class="date">March 15, 2023</p>
+                    <p>Moi University introduces a comprehensive GBV prevention curriculum for all first-year students, focusing on consent education and healthy relationships.</p>
+                    <a href="#" class="btn btn-primary">Read More</a>
+                </div>
+                
+                <div class="card">
+                    <h3>HerSafe Mentorship Program Expands</h3>
+                    <p class="date">February 28, 2023</p>
+                    <p>Due to overwhelming response, the HerSafe mentorship program has expanded to include 50 new mentors from various academic disciplines.</p>
+                    <a href="#" class="btn btn-primary">Read More</a>
+                </div>
+                
+                <div class="card">
+                    <h3>Campus Safety Audit Results</h3>
+                    <p class="date">January 20, 2023</p>
+                    <p>The latest campus safety audit shows improved lighting in key areas and increased security patrols during evening hours.</p>
+                    <a href="#" class="btn btn-primary">Read More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact & Support</h2>
+                <p>Get in touch with the HerSafe Initiative team for inquiries, support, or collaboration.</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="report">Report an Incident</option>
+                                <option value="support">Request Support</option>
+                                <option value="volunteer">Volunteer Opportunity</option>
+                                <option value="partnership">Partnership Inquiry</option>
+                                <option value="general">General Inquiry</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-details card">
+                        <h3>Contact Information</h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Location</h4>
+                                <p>HerSafe Initiative Office<br>Student Center, 2nd Floor<br>Moi University Main Campus<br>Eldoret, Kenya</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Phone Numbers</h4>
+                                <p>General Inquiries: 053 432 1000<br>GBV Hotline: 1195 (Toll-free)<br>Campus Security: 0712 345 678</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email Address</h4>
+                                <p>hersafe@mu.ac.ke<br>confidential@hersafe-mu.ac.ke</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Office Hours</h4>
+                                <p>Monday-Friday: 8:00 AM - 5:00 PM<br>Saturday: 9:00 AM - 1:00 PM<br>Emergency support available 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>HerSafe Girl Child Initiative</h3>
+                    <p>A Moi University initiative dedicated to protecting and empowering girl child students from all forms of Gender-Based Violence through education, awareness, and support systems.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About the Initiative</a></li>
+                        <li><a href="#gbv">Understanding GBV</a></li>
+                        <li><a href="#programs">Programs & Activities</a></li>
+                        <li><a href="#report">Report & Get Help</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#blog">News & Updates</a></li>
+                        <li><a href="#contact">Contact & Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Emergency Contacts</h4>
+                    <p><i class="fas fa-phone"></i> Campus Security: 0712 345 678</p>
+                    <p><i class="fas fa-phone"></i> GBV Hotline: 1195 (Toll-free)</p>
+                    <p><i class="fas fa-ambulance"></i> Medical Emergency: 999</p>
+                    <p><i class="fas fa-user-md"></i> Counseling: 0733 987 654</p>
+                    <p><i class="fas fa-envelope"></i> Email: confidential@hersafe-mu.ac.ke</p>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe to our newsletter for updates on events, resources, and initiatives.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit" class="btn btn-accent">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 HerSafe Girl Child Initiative - Moi University. All rights reserved.</p>
+                <p>In partnership with Moi University Office of the Dean of Students, Gender Affairs Department, and University Health Services.</p>
+                <p>This initiative aligns with Kenya's National Policy on Prevention and Response to Gender-Based Violence and Sustainable Development Goal 5.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real implementation, you would send this data to a server
+            // For demo purposes, we'll just show an alert
+            alert(`Thank you, ${name}. Your message has been received. We will respond to your inquiry about "${subject}" at ${email} as soon as possible.`);
+            
+            // Reset form
+            contactForm.reset();
+        });
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = `fadeInUp 0.8s ease-out forwards`;
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for scroll animations
+        document.querySelectorAll('.card, .section-header, .gbv-type, .program-cards > div, .report-options > div, .resource-grid > div, .blog-posts > div, .contact-form, .contact-details').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
